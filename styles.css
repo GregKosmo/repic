@@ -283,3 +283,13 @@ button:disabled { opacity: .4; cursor: default; }
   .actions .btn { flex: none; min-height: 40px; }
   #shutter { width: 60px; height: 60px; }
 }
+
+/* iOS blurs whatever is near the clock in a Home Screen app, unless a solid,
+   full-width bar over 10px tall is pinned to the top. It takes that bar's color. */
+#top-edge { display: none; }
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: standalone) {
+    #top-edge { display: block; position: fixed; z-index: 5; top: 0; left: 0; right: 0; height: max(11px, env(safe-area-inset-top)); background: var(--bg); pointer-events: none; }
+    .bar { padding-top: calc(12px + var(--safe-t)); }
+  }
+}

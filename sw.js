@@ -1,5 +1,5 @@
 // Network first so updates arrive right away; the cache makes repic work offline.
-const CACHE = 'repic-v1';
+const CACHE = 'repic-v2';
 const SHELL = [
   './',
   'index.html',
